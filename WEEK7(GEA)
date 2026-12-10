@@ -1,0 +1,36 @@
+import random
+
+# Convert genes into a solution
+def expression(genes):
+    return int("".join(map(str, genes)), 2)
+
+def fitness(genes):
+    x = expression(genes)
+    return x * (31 - x) + 1
+
+# Initial population
+pop = [[random.randint(0, 1) for _ in range(5)]
+       for _ in range(6)]
+
+for i in range(20):
+
+    pop.sort(key=fitness, reverse=True)
+
+    p1 = pop[0]
+    p2 = pop[1]
+
+    # Crossover
+    child = p1[:2] + p2[2:]
+
+    # Mutation
+    if random.random() < 0.3:
+        j = random.randint(0, 4)
+        child[j] = 1 - child[j]
+
+    pop[-1] = child
+
+best = max(pop, key=fitness)
+
+print("Best Genes:", best)
+print("Expressed Solution:", expression(best))
+print("Best Fitness:", fitness(best))
