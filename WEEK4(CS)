@@ -1,0 +1,30 @@
+import random
+
+def fitness(x):
+    return (x - 4) ** 2
+
+n = 5
+nests = [random.uniform(-10, 10) for _ in range(n)]
+
+for i in range(30):
+
+    # Generate new solution using random flight
+    j = random.randrange(n)
+    new = nests[j] + random.choice([-1, 1]) * random.paretovariate(1.5) * 0.1
+
+    new = max(-10, min(10, new))
+
+    # Replace nest if solution is better
+    k = random.randrange(n)
+
+    if fitness(new) < fitness(nests[k]):
+        nests[k] = new
+
+    # Abandon worst nest
+    nests.sort(key=fitness)
+    nests[-1] = random.uniform(-10, 10)
+
+best = min(nests, key=fitness)
+
+print("Best Solution:", best)
+print("Minimum Fitness:", fitness(best))
