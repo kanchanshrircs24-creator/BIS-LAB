@@ -1,0 +1,28 @@
+import random
+
+n = 10
+
+cells = [random.uniform(-10, 10) for _ in range(n)]
+
+def fitness(x):
+    return (x - 5) ** 2
+
+for t in range(30):
+
+    new_cells = cells.copy()
+
+    for i in range(n):
+
+        left = cells[(i-1) % n]
+        right = cells[(i+1) % n]
+
+        best = min([left, cells[i], right], key=fitness)
+
+        new_cells[i] = best + random.uniform(-0.5, 0.5)
+
+    cells = new_cells
+
+best = min(cells, key=fitness)
+
+print("Best Solution:", best)
+print("Minimum Fitness:", fitness(best))
