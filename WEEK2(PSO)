@@ -1,0 +1,32 @@
+import random
+
+n = 5
+
+pos = [random.uniform(-10, 10) for _ in range(n)]
+vel = [0] * n
+
+pbest = pos.copy()
+
+def fitness(x):
+    return (x - 3) ** 2
+
+gbest = min(pos, key=fitness)
+
+for i in range(30):
+    for j in range(n):
+
+        r1, r2 = random.random(), random.random()
+
+        vel[j] = (0.5 * vel[j]
+                  + 1.5 * r1 * (pbest[j] - pos[j])
+                  + 1.5 * r2 * (gbest - pos[j]))
+
+        pos[j] += vel[j]
+
+        if fitness(pos[j]) < fitness(pbest[j]):
+            pbest[j] = pos[j]
+
+    gbest = min(pbest, key=fitness)
+
+print("Best Position:", gbest)
+print("Minimum Fitness:", fitness(gbest))
