@@ -1,0 +1,52 @@
+import random
+
+cities = [(0, 0), (1, 3), (4, 3), (5, 0)]
+n = len(cities)
+
+pheromone = [[1] * n for _ in range(n)]
+
+def distance(a, b):
+    x = cities[a][0] - cities[b][0]
+    y = cities[a][1] - cities[b][1]
+    return (x*x + y*y) ** 0.5
+
+best = None
+best_dist = float('inf')
+
+for iteration in range(30):
+    for ant in range(5):
+
+        unvisited = list(range(n))
+        path = [unvisited.pop(0)]
+
+        while unvisited:
+            current = path[-1]
+
+            weights = [pheromone[current][j] /
+                       distance(current, j) for j in unvisited]
+
+            next_city = random.choices(
+                unvisited, weights=weights)[0]
+
+            path.append(next_city)
+            unvisited.remove(next_city)
+
+        total = sum(distance(path[i], path[i+1])
+                    for i in range(n-1))
+        total += distance(path[-1], path[0])
+
+        if total < best_dist:
+            best_dist = total
+            best = path[:]
+
+        for i in range(n):
+            a, b = path[i], path[(i+1) % n]
+            pheromone[a][b] += 1 / total
+            pheromone[b][a] += 1 / total
+
+    for i in range(n):
+        for j in range(n):
+            pheromone[i][j] *= 0.8
+
+print("Best Path:", best)
+print("Shortest Distance:", best_dist)
